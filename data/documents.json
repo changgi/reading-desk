@@ -1,0 +1,252 @@
+{
+ "source": "한국학중앙연구원 한국고문서자료관 (archive.aks.ac.kr)",
+ "dataset": "「고문서 한 장」 큐레이션 — 200편 · 문서 726건",
+ "license": "판독·번역·해제·이야기 텍스트 CC BY 4.0 · 코드 MIT · 고문서 이미지는 소장처 동의 필요",
+ "fingerprint": "sha256:5fe988d21f83fdc0c5d66c947c8a8843c45a8e0285653c587add8396d06dc3ce",
+ "scale": {
+  "documents": 726,
+  "episodes": 200,
+  "holders": 131,
+  "quotes": 763,
+  "types": 189,
+  "lacunae": 154,
+  "firstYear": 1403,
+  "lastYear": 2000
+ },
+ "sampleNote": "이 데스크가 페이지에 올려 둔 표본 7건입니다. 데이터셋 전체(726건)는 MCP 서버가 조회합니다.",
+ "documents": [
+  {
+   "id": "EP.09#1",
+   "episode": "EP.09",
+   "docName": "1403년 정전(鄭悛) 조사첩(朝謝牒)",
+   "holder": "거창 동계 정온 종가",
+   "holderClass": "문중",
+   "region": "경남",
+   "people": [
+    "정전"
+   ],
+   "typeNote": "",
+   "story": "1403년 조사첩. 이 집안의 기록은 15세기 초까지 거슬러 올라간다. 종이에는 이렇게 적혀 있다. \"정전을 통덕랑 사간원 좌헌납 지제교로 삼는다(鄭悛爲通德郞司諫院左獻納知製敎).\"",
+   "abstract": "1403년(태종 3, 永樂 1) 정온의 선조 정전에게 발급된 조사첩입니다. 조선 초에는 임금이 관직을 내린 뒤 사헌부·사간원(대간)이 그 사람의 가문과 행실을 검토해 동의(서경)하는 절차가 있었고, 조사첩은 그 절차를 마쳤음을 이조가 확인해 준 문서입니다. 큰 '牒'자와 여러 관원의 서명이 특징입니다.",
+   "summary": "7월 16일 임금의 명(批)으로 정전을 통덕랑 사간원 좌헌납 지제교에 임명했고, 대간의 서경을 거쳐 7월 22일 이 사실을 문서로 내준다는 내용입니다. 600년이 넘은 조선 초기 임명 문서로, 이 집안 기록의 출발점입니다.",
+   "reading": "吏曹爲朝謝事 … 永樂元年七月十六日下 批 鄭悛爲通德郞司諫院左獻納知製敎 … 故牒 / 右 司諫院左獻納知製敎鄭 / 永樂元年七月二十二日 / 牒",
+   "original": "吏曹爲朝謝事 司憲府吏房書吏 □孝符(?) 永樂元(年七月)\n二十二日 名関(?) 永樂元年七月十六日下\n批 鄭悛爲通德郞司諫院左獻納知製敎\n□□由□署(?)□ □行 故牒 須至故牒者\n右\n司諫院左獻納知製敎 鄭(悛) 故牒\n永樂元年七月二十二日 (붉은 관인 — 옆에 작은 글씨 押(?))\n牒 (큰 글씨)\n(아래) 判書 · 參判 · 正郞 · 佐郞 등 직함과 수결 여러 개, 아래쪽 작은 글씨 吏房",
+   "translation": "이조가 조사(朝謝, 서경을 마친 확인)하는 일. 사헌부 이방 서리 ○효부가 영락 원년(1403) 7월 22일에 이름을 알려 온 바, 영락 원년 7월 16일 내린 비(批)에 \"정전을 통덕랑 사간원 좌헌납 지제교로 삼는다\" 하였고, (대간의) 서경을 거쳤으므로 이에 첩(牒)을 보낸다. 위 사간원 좌헌납 지제교 정전에게 보내는 첩. 영락 원년 7월 22일. (아래) 이조 판서·참판·정랑·좌랑 등의 직함과 서명.",
+   "caption": "1403년 정전의 조사첩.",
+   "links": "- 원본 뷰어(한국고문서자료관): https://archive.aks.ac.kr/viewer/viewer.do#imgnode.do?itemId=book&gubun=booktree&depth=6&upPath=01%5E0150%5EL015019%5EL015019F02%5EL015019F0201&dataId=G002%2BAKS%2BKSM-XA.1403.1111-20101008.B013a_023_00002_XXX&itemType=\n- 전시 웹페이지: https://archive-tools-web.archives.ai.kr/examples/jeongon/exhibit.html\n- 수업 활동지: https://archive-tools-web.archives.ai.kr/examples/jeongon/handout.html\n- 카드뉴스: https://archive-tools-web.archives.ai.kr/examples/jeongon/cards/01.jpg\n- 검토지(원문 대조): https://archive-tools-web.archives.ai.kr/examples/jeongon/proof.html\n- 기록 꾸러미(출처·고정값): https://archive-tools-web.archives.ai.kr/examples/jeongon/record.json\n- IIIF 캔버스 원문 이미지(캔버스 1): https://changgi.github.io/archive-tools-next/iiif/jeongon/01.jpg\n- 편 매니페스트(IIIF Presentation 3): https://changgi.github.io/archive-tools-next/iiif/jeongon/manifest.json\n- 편 전체: https://archive-tools-web.archives.ai.kr/examples/jeongon/ · 소장처: 거창 동계 정온 종가",
+   "review": "사람 대조 전 초안(미검토)",
+   "type": "조사첩",
+   "year": "1403",
+   "lacunaCount": 6,
+   "hasTranslation": true,
+   "quotes": [
+    {
+     "id": "q-09-1",
+     "hanja": "鄭悛爲通德郞司諫院左獻納知製敎",
+     "ko": "정전을 통덕랑 사간원 좌헌납 지제교로 삼는다"
+    }
+   ]
+  },
+  {
+   "id": "EP.42#1",
+   "episode": "EP.42",
+   "docName": "1461년 하원(河源) 소지(所志)",
+   "holder": "안동 송파 진주하씨 하위지 후손가",
+   "holderClass": "문중",
+   "region": "경북",
+   "people": [
+    "하원"
+   ],
+   "typeNote": "관에 올린 청원서",
+   "story": "1456년, 단종 복위를 꾀한 사육신 하위지가 처형된다. 5년 뒤 1461년, 그의 조카인 어린 구동이 관아에 글을 올린다. \"아버지 소지는 하위지가 죄를 짓기 전에 이미 죽었으므로 연좌되지 않았습니다(父紹地亦 河緯地犯罪前 身故).\" 그런데 아버지의 노비까지 함께 빼앗겼다. 소년은 그것을 돌려 달라고 했다.",
+   "abstract": "1461년(세조 7) 10월, 고(故) 생원 하소지(河紹地)의 아들 구동(龜童)이 노비 조사 담당 관청(推刷色)에 올린 소지입니다. 하소지는 1456년 단종 복위를 꾀하다 처형된 사육신 하위지(河緯地)의 동생으로 보입니다. 하소지는 하위지의 일이 있기 전에 이미 죽어 연좌되지 않았는데, 그의 노비가 하위지 호적에 함께 올라 있었다는 이유로 함께 몰수되었으니 돌려 달라는 청원입니다. 왼쪽에 1461년 10월 27일 입안(立案)과, 75년 뒤 가정 15년(1536)에 다시 확인한 기록이 이어 붙어 있습니다. 1770년 계(啓)에 따르면 이 '구동'이 뒷날 하위지의 후사를 이은 하원(河源)입니다. 표지 제목은 '推刷時呈狀(추쇄 때 올린 소장)'입니다.",
+   "summary": "사육신 하위지의 동생 하소지는 사건 전에 죽어 연좌 대상이 아니었는데, 그 노비까지 하위지의 노비로 몰수되었으니 분재기를 살펴 아들 구동에게 돌려 달라는 청원입니다. 관은 같은 달 입안을 발급했습니다.",
+   "reading": "故生員河紹地子 龜童 / 右謹言所志矣段 父紹地亦 河緯地犯罪前 身故爲乎 … 緣坐不冬爲白有去乙 父矣奴婢等乙 … 河緯地奴婢屬公敎是時 父紹地矣奴婢幷以屬公爲白乎事 … / 推刷色 處分 / 天順五年十月 日所志 / (뒤 처분) 嘉靖十五年 …",
+   "original": "故生員河紹地子 龜童\n右謹言所志矣段 父紹地亦 河緯地犯罪前 身故爲乎(?) 亦用(?)以緣坐不冬爲白有去乙 父矣奴婢等乙 河緯地戶\n籍良中合錄是如 河緯地奴婢屬公敎是時 父紹地矣奴婢幷以屬公爲白乎事是去等 □爲白去乙 □□\n使員及敬差官敎是初亦分揀不冬爲在 婢在庄及所生奴老古知 婢於德(?) 奴於同等乙 都目狀良中幷錄\n敎所加于(?)閏(?)望爲白乎等用良 呈所志白活爲白乎 亦中(?)自中分執記相考分揀[還]給爲白有卧乎 天安(?)中(?)□\n成給向敎是事望良白內卧乎事是去在 謹言\n推刷色 處分\n天順五年十月 日所志\n(왼쪽 — 관의 처분과 입안, 흘림)\n辛巳十月二十七日 立案\n右立案爲 所志內 □□(?) □□ 年(?) … 依(?) … 屬公(?)爲白有在 奴婢乙 … 推考 □ 還給 爲遣(?) 立案 成給(?) 者\n(오른쪽에 관원 서명 여럿 — 檢詳(?)·提調(?)·知(?) 등, 흘림)\n嘉靖十五年(?)□月二十日 □□ … 經(?)使(?)□ 河(?)□ 處 … 傳得(?) … (뒷날 이 입안을 다시 확인한 기록, 흘림 — 일부만)",
+   "translation": "돌아가신 생원 하소지의 아들 구동. 삼가 아뢰는 소지. 제 아버지 소지는 하위지가 죄를 짓기 전에 이미 세상을 떠났으므로 연좌되지 않았습니다. 그런데 아버지의 노비들이 하위지의 호적에 함께 올라 있었다 하여, 하위지의 노비를 나라에 몰수하실 때 아버지 소지의 노비까지 모두 몰수되었습니다. … 사원과 경차관께서도 처음에 가려내지 않으셨으니, 비(婢) 재장과 그 소생 노 노고지, 비 어덕(?), 노 어동 등을 도목장에 함께 올려 … 소지를 올려 하소연하오니, 집안의 분재기를 살펴 가려서 돌려주시고 [입안을] 만들어 주시기를 바랍니다. 삼가 아룁니다. 추쇄색(노비 조사 담당)께서 처분하실 일. 천순 5년(1461) 10월 일 소지.\n(처분) 신사년(1461) 10월 27일 입안. … 입안하는 까닭은, 소지에 적힌 대로 … 속공되었던 노비를 … 살펴 돌려주고 입안을 만들어 준다는 것입니다(흘림 — 일부만 읽힘). 오른쪽에 담당 관원 여럿이 서명했고, 가정 15년(1536)경 이 입안을 다시 확인한 기록이 덧붙어 있습니다.",
+   "caption": "1461년 하원의 소지 — 관에 올린 청원서.",
+   "links": "- 원본 뷰어(한국고문서자료관): https://archive.aks.ac.kr/viewer/viewer.do#imgnode.do?itemId=book&gubun=booktree&depth=6&upPath=01%5E0167%5EL016709%5EL016709F02%5EL016709F0202&dataId=G002%2BAKS%2BKSM-XB.1461.0000-20101008.B036a_056_00015_XXX&itemType=\n- 전시 웹페이지: https://archive-tools-web.archives.ai.kr/examples/hawiji/exhibit.html\n- 수업 활동지: https://archive-tools-web.archives.ai.kr/examples/hawiji/handout.html\n- 카드뉴스: https://archive-tools-web.archives.ai.kr/examples/hawiji/cards/01.jpg\n- 검토지(원문 대조): https://archive-tools-web.archives.ai.kr/examples/hawiji/proof.html\n- 기록 꾸러미(출처·고정값): https://archive-tools-web.archives.ai.kr/examples/hawiji/record.json\n- IIIF 캔버스 원문 이미지(캔버스 1): https://changgi.github.io/archive-tools-next/iiif/hawiji/01.jpg\n- 편 매니페스트(IIIF Presentation 3): https://changgi.github.io/archive-tools-next/iiif/hawiji/manifest.json\n- 편 전체: https://archive-tools-web.archives.ai.kr/examples/hawiji/ · 소장처: 안동 송파 진주하씨 하위지 후손가",
+   "review": "사람 대조 전 초안(미검토)",
+   "type": "소지",
+   "year": "1461",
+   "lacunaCount": 14,
+   "hasTranslation": true,
+   "quotes": [
+    {
+     "id": "q-42-1",
+     "hanja": "父紹地亦 河緯地犯罪前 身故爲乎",
+     "ko": "제 아버지 소지는 하위지가 죄를 짓기 전에 이미 세상을 떠났으므로 연좌되지 않았습니다"
+    }
+   ]
+  },
+  {
+   "id": "EP.70#1",
+   "episode": "EP.70",
+   "docName": "1480년 김효로(金孝盧) 입안(立案)－1",
+   "holder": "안동 오천 광산김씨 후조당 김부필",
+   "holderClass": "문중",
+   "region": "경북",
+   "people": [
+    "김효로"
+   ],
+   "typeNote": "",
+   "story": "안동 오천, 지금은 '군자리'라 불리는 광산김씨 마을. 그 시작에 1480년의 문서 한 장이 있다. 남편을 잃은 황씨 부인이 땅을 나눠 준다. 받는 이는 친아들이 아니다. \"[나를] 거두어 기르고 모신 계후자(繼後子收養侍奉)\", 조카 김효로였다. 문서의 땅 이름마다 '오천'이 적혀 있다.",
+   "abstract": "1480년(성종 11) 11월, 별시위 김효지(金孝之)의 아내 황씨(黃氏)가 남편 사후 양자(繼後子)로 들인 조카 김효로(金孝盧, 1454~1534)와 거두어 기른 딸들에게 논밭을 나눠 준 문서입니다. 땅의 위치가 모두 '烏川(오천)'으로 적혀 있어, 안동 오천(지금의 군자리) 광산김씨 집안이 이곳에 터를 잡은 내력을 보여 줍니다. 논밭 넓이는 결부법의 부(卜)·속(束)으로 적었고, '爲臥乎事段(하는 일은)', '亦中(에게)' 같은 이두가 쓰였습니다. 같은 해 예조의 계후 입안도 함께 전합니다. 줄 위쪽 일부가 잘려 판독이 불완전합니다.",
+   "summary": "남편을 잃은 황씨가 자신을 거두어 모신 양자 김효로와 기른 딸·조카딸에게 오천의 논밭을 나누어 주고, 자손이 길이 경작하게 한 문서입니다.",
+   "reading": "成化拾陸年庚子拾壹月貳拾捌日 … 許與爲臥乎事段 女矣耕作爲如乎田畓等乙 繼後子收養侍奉 … 孝盧亦中 … 烏川 … / 財主 故別侍衛金孝之妻黃氏 / 證保 前司直尹 / 證保 … / 筆執 前司勇林壽",
+   "original": "成化拾陸年庚子拾壹月貳拾捌日 (…) 許與爲臥乎事段 女矣耕作爲如乎田畓等乙 繼後子收養侍奉(…)\n分給爲臥乎乎(?) 繼後子生 侄 孝盧亦中 元家及家入田陸拾卜參束 烏川 先田肆拾肆卜壹束 先院畓下 過(…)\n拾玖卜 于里岩畓貳拾陸卜 主祀月古介 畓下 過 參拾柒卜伍束 收養女子 明珠亦中 烏川 代(?)田\n川過 肆拾柒卜 家前路西過田 麻田并 參拾卜 先院畓上過 陸拾玖卜 侍養 三寸侄女 金氏亦中 烏川 代\n田內 過 肆拾柒卜壹束 川南田 參拾壹卜 於(?)東月古介 畓上過 參拾柒卜伍束 梨谷 畓 參拾貳\n卜 高丘洞 畓 貳拾參卜 於東 同 畓 拾卜陸束 同 畓 貳拾壹卜 肆束 爲去乎 如 分給爲臥乎乎(?) 子孫\n傳持 鎭長 耕作爲乎矣 後次 別爲 所有 去等 此文字 內事意乙 用良 告官 辨別 爲乎事 是亦在\n財主 故別侍衛金孝之妻黃氏 (도장)\n證保 前司直 尹 (수결)\n證保 前(?)… (수결)\n筆執 前司勇 林壽 (수결)\n(왼쪽 — 이어 붙인 관의 입안, 관인)",
+   "translation": "성화 16년 경자(1480) 11월 28일 … 허락하여 주는 일은, 제가 경작하던 논밭들을 [저를] 거두어 기르고 모신(收養侍奉) 계후자 … 에게 나누어 줍니다. 계후자인 조카 효로(孝盧)에게: 본가와 집에 딸린 밭 60부 3속, 오천의 선대 밭 44부 1속, 선원 논 아래 … 19부, 우리암 논 26부, 제사 몫 월고개 논 아래 37부 5속. 거두어 기른 딸 명주(明珠)에게: 오천 … 밭 냇가 47부, 집 앞 길 서쪽 밭과 삼밭 아울러 30부, 선원 논 위 69부. 모시고 기른 삼촌 조카딸 김씨에게: 오천 … 밭 안 47부 1속, 냇물 남쪽 밭 31부, 월고개 논 위 37부 5속, 배골 논 32부, 고구동 논 23부 … 이렇게 나누어 주니, 자손에게 전하여 길이 경작하되, 뒷날 딴말이 있거든 이 문서의 뜻으로 관에 고하여 가릴 일. 재주 돌아간 별시위 김효지의 아내 황씨(도장). 증인 전 사직 윤○(수결). 증인 … 필집 전 사용 임수(수결).",
+   "caption": "1480년 김효로의 입안.",
+   "links": "- 원본 뷰어(한국고문서자료관): https://archive.aks.ac.kr/viewer/viewer.do#imgnode.do?itemId=book&gubun=booktree&depth=6&upPath=01%5E0167%5EL016715%5EL016715F02%5EL016715F0204&dataId=G002%2BAKS%2BKSM-XD.1480.4717-20101008.B001a_001_00310_004&itemType=\n- 전시 웹페이지: https://archive-tools-web.archives.ai.kr/examples/hujodang/exhibit.html\n- 수업 활동지: https://archive-tools-web.archives.ai.kr/examples/hujodang/handout.html\n- 카드뉴스: https://archive-tools-web.archives.ai.kr/examples/hujodang/cards/01.jpg\n- 검토지(원문 대조): https://archive-tools-web.archives.ai.kr/examples/hujodang/proof.html\n- 기록 꾸러미(출처·고정값): https://archive-tools-web.archives.ai.kr/examples/hujodang/record.json\n- IIIF 캔버스 원문 이미지(캔버스 1): https://changgi.github.io/archive-tools-next/iiif/hujodang/01.jpg\n- 편 매니페스트(IIIF Presentation 3): https://changgi.github.io/archive-tools-next/iiif/hujodang/manifest.json\n- 편 전체: https://archive-tools-web.archives.ai.kr/examples/hujodang/ · 소장처: 안동 오천 광산김씨 후조당 김부필",
+   "review": "사람 대조 전 초안(미검토)",
+   "type": "입안",
+   "year": "1480",
+   "lacunaCount": 0,
+   "hasTranslation": true,
+   "quotes": [
+    {
+     "id": "q-70-1",
+     "hanja": "繼後子收養侍奉",
+     "ko": "거두어 기르고 모신(收養侍奉) 계후자"
+    },
+    {
+     "id": "q-70-2",
+     "hanja": "女矣耕作爲如乎田畓等乙",
+     "ko": "제가 경작하던 논밭들"
+    }
+   ]
+  },
+  {
+   "id": "EP.62#1",
+   "episode": "EP.62",
+   "docName": "1502년 김석필(金錫弼) 문과 홍패(文科紅牌)",
+   "holder": "부안 우반 부안김씨",
+   "holderClass": "문중",
+   "region": "전북",
+   "people": [
+    "김석필"
+   ],
+   "typeNote": "문과·무과 합격 증서",
+   "story": "전북 부안 우반의 부안김씨 집안. 가장 오래된 종이는 520년 전 연산군 때의 홍패다. \"성균관 생원 김석필을 문과 병과 제7인으로(成均館生員金錫弼文科丙科第七人).\" 붉은빛은 이미 누렇게 바랬다.",
+   "abstract": "1502년(연산군 8) 3월, 성균관 생원 김석필(金錫弼)이 문과에 급제하고 받은 홍패입니다. 520년이 넘은 문서로, 이 집안 문서 가운데 가장 오래된 것입니다. 붉은빛이 바래 누렇게 되었습니다.",
+   "summary": "성균관 생원 김석필이 문과 병과 7등으로 급제했음을 증명하는 홍패입니다.",
+   "reading": "敎旨 / 成均館生員金錫弼文科丙科第七人及第出身者 / 弘治十五年三月十九日",
+   "original": "敎旨\n成均館生員金錫弼文科\n丙科第七人及第出身者\n弘治十五年三月十九日 (도장)",
+   "translation": "교지. 성균관 생원 김석필을 문과 병과 제7인으로 급제하여 출신한 사람으로 삼는다. 홍치 15년(1502) 3월 19일.",
+   "caption": "1502년 김석필의 홍패 — 문과·무과 합격 증서.",
+   "links": "- 원본 뷰어(한국고문서자료관): https://archive.aks.ac.kr/viewer/viewer.do#imgnode.do?itemId=book&gubun=booktree&depth=6&upPath=01%5E0147%5EL014720%5EL014720F02%5EL014720F0201&dataId=G002%2BAKS%2BKSM-XA.1502.1111-20101008.B002a_002_00083_XXX&itemType=\n- 전시 웹페이지: https://archive-tools-web.archives.ai.kr/examples/buan-kim/exhibit.html\n- 수업 활동지: https://archive-tools-web.archives.ai.kr/examples/buan-kim/handout.html\n- 카드뉴스: https://archive-tools-web.archives.ai.kr/examples/buan-kim/cards/01.jpg\n- 검토지(원문 대조): https://archive-tools-web.archives.ai.kr/examples/buan-kim/proof.html\n- 기록 꾸러미(출처·고정값): https://archive-tools-web.archives.ai.kr/examples/buan-kim/record.json\n- IIIF 캔버스 원문 이미지(캔버스 1): https://changgi.github.io/archive-tools-next/iiif/buan-kim/01.jpg\n- 편 매니페스트(IIIF Presentation 3): https://changgi.github.io/archive-tools-next/iiif/buan-kim/manifest.json\n- 편 전체: https://archive-tools-web.archives.ai.kr/examples/buan-kim/ · 소장처: 부안 우반 부안김씨",
+   "review": "사람 대조 전 초안(미검토)",
+   "type": "홍패",
+   "year": "1502",
+   "lacunaCount": 0,
+   "hasTranslation": true,
+   "quotes": [
+    {
+     "id": "q-62-1",
+     "hanja": "成均館生員金錫弼文科丙科第七人及第出身者",
+     "ko": "성균관 생원 김석필을 문과 병과 제7인으로 급제하여 출신한 사람으로 삼는다"
+    }
+   ]
+  },
+  {
+   "id": "EP.17#4",
+   "episode": "EP.17",
+   "docName": "1556년 이언적(李彦迪) 처(妻) 박씨(朴氏) 소지(所志)",
+   "holder": "경주 옥산 여주이씨 독락당",
+   "holderClass": "문중",
+   "region": "경북",
+   "people": [
+    "이언적",
+    "박씨"
+   ],
+   "typeNote": "관에 올린 청원서",
+   "story": "그러나 2년 뒤 그는 유배를 떠나 강계에서 숨을 거둔다. 1556년, 아내 박씨가 경주부에 소지를 올린다. \"남편의 서자 이전인에게(家翁孽子李全仁亦中) 노비 두 사람을 따로 주었으니, 입안을 내어 달라.\" 유배지에서 아버지 곁을 지킨 서자에게, 본부인이 몫을 남긴 것이다.",
+   "abstract": "1556년(명종 11, 嘉靖 35) 9월, 이언적의 아내 박씨가 경주부에 올린 소지(청원서)입니다. 이언적은 1547년 양재역 벽서 사건으로 평안도 강계에 유배되어 1553년 그곳에서 세상을 떠났습니다. '孽子'는 첩에게서 난 아들(서자), '別給'은 상속과 별도로 특별히 재산을 주는 것, '立案'은 관청이 사실을 확인해 주는 증명서입니다. '亦中(에게)', '爲白只爲(하옵기 위해)', '向敎是事(하실 일)'는 이두입니다.",
+   "summary": "남편이 세상을 떠난 뒤, 본부인 박씨가 남편의 서자 이전인에게 노비 두 명을 따로 준 일을 관에서 공식으로 증명해 달라고 청한 문서입니다. 큰 글씨는 관청의 처분입니다.",
+   "reading": "良佐洞接故贊成李彦迪妻朴氏 / 右謹言所志矣段 家翁孽子李全仁亦中 奴婢二口別給爲白乎事 … / 府官 處分 / 嘉靖三十五年九月 日 所志",
+   "original": "良佐洞接故贊成李彦迪妻朴氏 (도장)\n右謹言所志矣段家翁孽子李全仁亦中奴婢二口別給爲白乎事(?) 立案成給爲白只爲\n行下向敎是事 亦在謹言\n府官 處分\n嘉靖三十五年九月 日 所志\n(왼쪽 아래 큰 글씨: 관의 처분 題辭 — 판독 불확실) 立(?)案(?) … 自(?)",
+   "translation": "양좌동에 사는 돌아가신 찬성 이언적의 아내 박씨. 삼가 아룁니다. 이 소지의 사연은, 남편의 서자(孽子) 이전인에게 노비 두 사람을 따로 나누어 준 일에 대하여 (관에서) 입안(증명서)을 만들어 내어 주시도록 처분해 주십사 하는 것입니다. 부관(府官)께서 처분하소서. 가정 35년(1556) 9월 일 소지.",
+   "caption": "1556년 이언적, 박씨의 소지 — 관에 올린 청원서. (첩 이미지 2면 중 한 면 — 해당 면은 원문 확인 필요)",
+   "links": "- 원본 뷰어(한국고문서자료관): https://archive.aks.ac.kr/viewer/viewer.do#imgnode.do?itemId=book&gubun=booktree&depth=6&upPath=01%5E0167%5EL016712%5EL016712F02%5EL016712F0202&dataId=G002%2BAKS%2BKSM-XB.1556.4713-20101008.B043a_065_00301_001&itemType=\n- 전시 웹페이지: https://archive-tools-web.archives.ai.kr/examples/dongnakdang/exhibit.html\n- 수업 활동지: https://archive-tools-web.archives.ai.kr/examples/dongnakdang/handout.html\n- 카드뉴스: https://archive-tools-web.archives.ai.kr/examples/dongnakdang/cards/04.jpg\n- 검토지(원문 대조): https://archive-tools-web.archives.ai.kr/examples/dongnakdang/proof.html\n- 기록 꾸러미(출처·고정값): https://archive-tools-web.archives.ai.kr/examples/dongnakdang/record.json\n- IIIF 캔버스 원문 이미지(캔버스 4): https://changgi.github.io/archive-tools-next/iiif/dongnakdang/04.jpg\n- 편 매니페스트(IIIF Presentation 3): https://changgi.github.io/archive-tools-next/iiif/dongnakdang/manifest.json\n- 편 전체: https://archive-tools-web.archives.ai.kr/examples/dongnakdang/ · 소장처: 경주 옥산 여주이씨 독락당",
+   "review": "사람 대조 전 초안(미검토)",
+   "type": "소지",
+   "year": "1556",
+   "lacunaCount": 0,
+   "hasTranslation": true,
+   "quotes": [
+    {
+     "id": "q-17-1",
+     "hanja": "家翁孽子李全仁亦中奴婢二口別給爲白乎事",
+     "ko": "남편의 서자(孽子) 이전인에게 노비 두 사람을 따로 나누어 준 일"
+    }
+   ]
+  },
+  {
+   "id": "EP.54#1",
+   "episode": "EP.54",
+   "docName": "1606년 노(奴) 세이(世伊) 소지(所志)",
+   "holder": "안산 부곡 진주류씨 경성당",
+   "holderClass": "문중",
+   "region": "경기",
+   "people": [
+    "세이"
+   ],
+   "typeNote": "관에 올린 청원서",
+   "story": "경기도 안산의 진주류씨 경성당. 가장 오래된 묶음은 1606년, 임금의 사위 집안의 문서다. 노비가 상전 대신 안산 군수에게 글을 올린다. \"서울의 진안위 댁 노비 세이(京中晉安尉宅奴世伊).\" 그 뒤로 붉은 관인이 찍힌 입안이 길게 이어 붙어 있다.",
+   "abstract": "1606년(선조 39) 6월, 서울의 진안위(晉安尉) 댁 노비 세이(世伊)가 상전을 대신해 안산 군수에게 올린 소지입니다. '尉'는 왕의 사위(부마)에게 주는 칭호로, 진안위는 선조의 부마 류적(柳頔)으로 알려져 있습니다(확인 필요). 같은 묶음에 안산군과 진안위방(晉安尉房)의 입안이 이어 붙어 있어, 안산의 땅이나 산을 두고 소지를 올리고 관의 공증(입안)을 받은 과정으로 보입니다. 흘림이 심해 첫머리와 끝만 읽었습니다.",
+   "summary": "서울 진안위(晉安尉) 집안의 종 세이가, 상전이 안산 양산에 새로 쓴 무덤 둘레에서 남이 나무를 베지 못하게 금하는 입안을 내 달라고 안산 군수에게 올린 소지와, 그에 따라 내준 입안을 이어 붙인 문서입니다.",
+   "reading": "京中晉安尉宅奴世伊 / 右所陳爲白內等 矣宅上典 … 安山 … / 安山郡守主 / 萬曆三十四年六月 日所志",
+   "original": "京中晉安尉宅奴世伊 (着名)\n右所陳爲白內等 矣上典 新葬爲在 郡內 陽山 祔(?)數處 及 庭(?)\n時同山 冬(?)乃 祔(?)數處 山 等乙 同處 □□ 祔(?)數處 山 □□ 伐 托(?)稱(?)\n馬乙山 居 □□ 洑面 標內 禁伐 以 立案 成給 爲只爲\n行下向敎是事 爲白只爲 所陳\n安山郡守主\n萬曆三十四年六月 日所志\n(왼쪽 큰 흘림 — 관의 처분(題辭), 원본에서도 번짐이 심해 판독 불확실) … 立(?) … 禁(?) … 斫(?) …\n(이어 붙인 문서 — 안산군 입안, 붉은 관인 여럿, □·(?)는 확인 필요)\n(手決)\n右手本爲(?) 立案事 晉安尉宅奴世伊所志 據 …\n內 陽山 及 崔(?)□ 日(?)山 …\n子孫(?) 同龍(?)之 …\n(着名) 官以 立案 星(?)放(?) …\n萬曆三十四年六月 二十(?)日\n郡守(?) …",
+   "translation": "서울 진안위 댁의 사내종 세이(서명). 아뢰옵는 일은, 저희 상전께서 새로 장사 지낸 군내 양산(陽山)의 무덤 몇 곳과, 같은 산의 … 무덤 몇 곳의 산에서 … 나무를 베어 가니, 마을산(馬乙山)에 사는 … 경계 표시 안에서 나무 베기를 금하도록 입안을 만들어 주시기를 바랍니다. 안산 군수께서 처분하실 일. 만력 34년(1606) 6월 일 소지. (관의 처분과 이어 붙인 안산군 입안은 번짐·훼손이 심해 일부만 읽힘 — 원본 대조 필요)",
+   "caption": "1606년 세이의 소지 — 관에 올린 청원서. (첩 이미지 2면 중 한 면 — 해당 면은 원문 확인 필요)",
+   "links": "- 원본 뷰어(한국고문서자료관): https://archive.aks.ac.kr/viewer/viewer.do#imgnode.do?itemId=book&gubun=booktree&depth=6&upPath=01%5E0141%5EL014132%5EL014132F02%5EL014132F0202&dataId=G002%2BAKS%2BKSM-XB.1606.1100-20101008.B038a_058_00085_001&itemType=\n- 전시 웹페이지: https://archive-tools-web.archives.ai.kr/examples/gyeongseongdang/exhibit.html\n- 수업 활동지: https://archive-tools-web.archives.ai.kr/examples/gyeongseongdang/handout.html\n- 카드뉴스: https://archive-tools-web.archives.ai.kr/examples/gyeongseongdang/cards/01.jpg\n- 검토지(원문 대조): https://archive-tools-web.archives.ai.kr/examples/gyeongseongdang/proof.html\n- 기록 꾸러미(출처·고정값): https://archive-tools-web.archives.ai.kr/examples/gyeongseongdang/record.json\n- IIIF 캔버스 원문 이미지(캔버스 1): https://changgi.github.io/archive-tools-next/iiif/gyeongseongdang/01.jpg\n- 편 매니페스트(IIIF Presentation 3): https://changgi.github.io/archive-tools-next/iiif/gyeongseongdang/manifest.json\n- 편 전체: https://archive-tools-web.archives.ai.kr/examples/gyeongseongdang/ · 소장처: 안산 부곡 진주류씨 경성당",
+   "review": "사람 대조 전 초안(미검토)",
+   "type": "소지",
+   "year": "1606",
+   "lacunaCount": 8,
+   "hasTranslation": true,
+   "quotes": [
+    {
+     "id": "q-54-1",
+     "hanja": "京中晉安尉宅奴世伊",
+     "ko": "서울의 진안위 댁 노비 세이"
+    }
+   ]
+  },
+  {
+   "id": "EP.79#1",
+   "episode": "EP.79",
+   "docName": "지패(紙牌)－1",
+   "holder": "서귀포 사계 진주강씨",
+   "holderClass": "문중",
+   "region": "제주",
+   "people": [],
+   "typeNote": "",
+   "story": "제주 바닷가 마을, 수류천. 1676년 5월, 마흔넷의 강균황이 신분증을 받는다. 나무가 아니라 종이다. \"제75호 교생 강균황, 나이 마흔넷(第七十五戶校生姜鈞璜年肆拾肆).\" 그런데 그 위에 적힌 이웃 다섯 집의 우두머리가 낯설다. \"제15통 통수, 사섬시의 노비 강생(第十五統統首司贍寺奴姜生).\" 섬에서는 노비가 선비의 통을 이끌기도 했다.",
+   "abstract": "조선 후기 제주에서 호패 대신 발급한 종이 신분증 '지패(紙牌)'입니다. 테두리가 인쇄된 서식에 주소(목·면·리·마을), 소속 통과 통수(統首), 호(戶) 번호, 신분·이름·나이를 적고 제주목 관인을 찍은 뒤 목사가 서명했습니다. 1675년 오가작통법이 정비되며 다섯 집을 한 통으로 묶었는데, 통의 우두머리 통수가 사섬시(司贍寺)에 속한 노비 '강생'이라는 점이 눈길을 끕니다. 교생(校生)은 향교 학생 신분입니다. 이 장은 원본이 아닌 사진 복사본으로 보입니다.",
+   "summary": "1676년 제주목이 수류천 마을 제75호의 교생 강균황(44세)에게 발급한 종이 호패(지패)입니다.",
+   "reading": "康熙十五年五月 日 濟州牧右面第九里水流川 第十五統統首司贍寺奴姜生 第七十五戶校生姜鈞璜年肆拾肆 印 牧官[押]",
+   "original": "康熙十五年五月　日\n濟州牧右面第九里水流川\n第十五統統首司贍寺奴姜生\n第七十五戶校生姜鈞璜年肆拾肆\n印\n牧官 [수결]\n(사진 복사본 · 테두리 인쇄 서식)",
+   "translation": "강희 15년(1676) 5월 일. 제주목 우면 제9리 수류천. 제15통 통수 사섬시 노 강생. 제75호 교생 강균황, 나이 44세. [관인] 목관 [서명].",
+   "caption": "지패.",
+   "links": "- 원본 뷰어(한국고문서자료관): https://archive.aks.ac.kr/viewer/viewer.do#imgnode.do?itemId=book&gubun=booktree&depth=6&upPath=01%5E0168%5EL016821%5EL016821F02%5EL016821F0204&dataId=G002%2BAKS%2BKSM-XD.1676.5013-20220125.B081a_114_00592_XXX&itemType=\n- 전시 웹페이지: https://archive-tools-web.archives.ai.kr/examples/sagye-kang/exhibit.html\n- 수업 활동지: https://archive-tools-web.archives.ai.kr/examples/sagye-kang/handout.html\n- 카드뉴스: https://archive-tools-web.archives.ai.kr/examples/sagye-kang/cards/01.jpg\n- 검토지(원문 대조): https://archive-tools-web.archives.ai.kr/examples/sagye-kang/proof.html\n- 기록 꾸러미(출처·고정값): https://archive-tools-web.archives.ai.kr/examples/sagye-kang/record.json\n- IIIF 캔버스 원문 이미지(캔버스 1): https://changgi.github.io/archive-tools-next/iiif/sagye-kang/01.jpg\n- 편 매니페스트(IIIF Presentation 3): https://changgi.github.io/archive-tools-next/iiif/sagye-kang/manifest.json\n- 편 전체: https://archive-tools-web.archives.ai.kr/examples/sagye-kang/ · 소장처: 서귀포 사계 진주강씨",
+   "review": "사람 대조 전 초안(미검토)",
+   "type": "지패",
+   "year": "1676",
+   "lacunaCount": 0,
+   "hasTranslation": true,
+   "quotes": [
+    {
+     "id": "q-79-1",
+     "hanja": "第十五統統首司贍寺奴姜生",
+     "ko": "제15통 통수 사섬시 노 강생"
+    },
+    {
+     "id": "q-79-2",
+     "hanja": "第七十五戶校生姜鈞璜年肆拾肆",
+     "ko": "제75호 교생 강균황, 나이 44세"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "brand": "판독 데스크 · Reading Desk",
+  "networks": [
+    {
+      "name": "reading_desk",
+      "front_man": "reading_desk_guide",
+      "hocon": "./reading_desk.network.json",
+      "description": "고문서 한 장을 판독·번역과 나란히 읽고, 빈칸(□) 후보를 공개 MCP에서 받아 비교하고, 인용을 판독 카드로 묶어 해시로 봉인하는 데스크.",
+      "tags": ["agentified-website", "archives", "records", "korean-historical-documents", "mcp"],
+      "sample_queries": [
+        "1480년 김효로 입안을 데스크에 올려 줘",
+        "이 문서의 빈칸(□) 후보와 그 근거를 보여 줘",
+        "성균관 생원 김석필 홍패에서 급제 구절을 인용으로 담아 줘",
+        "지금 카드에 담긴 인용으로 '1502년 홍패' 카드를 만들어 줘",
+        "이 소장처 자료를 이미지까지 실어도 되는지 권리를 확인해 줘",
+        "카드를 확정해서 봉인해 줘",
+        "이 문서가 진짜인지 감정해 줘"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://cdn.jsdelivr.net",
+    "https://archive-tools.archives.ai.kr"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the holder-rights site after the visitor agrees, and the public archive-tools MCP server for document facts. Every other origin is refused."
+  },
+  "agent_mcp": {
+    "protocol": "reading-desk-agent-mcp/v1",
+    "network": "reading_desk",
+    "front_man": "reading_desk_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host. The site calls a public MCP server for its own tools."
+  },
+  "theme": {
+    "primary": "#2b2721"
+  },
+  "linking": {
+    "protocol": "reading-desk-link/v1",
+    "exports": [
+      {
+        "network": "reading_desk",
+        "front_man": "reading_desk_guide",
+        "aliases": ["reading_desk", "reading_desk_guide"],
+        "url": "reading_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "open_document",
+      "add_quote",
+      "remove_quote",
+      "compose_card",
+      "record_rights_check",
+      "seal_card"
+    ]
+  }
+}

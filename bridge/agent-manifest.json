@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "reading_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "reading-desk-link/v1",
+  "exports": [
+    {
+      "network": "reading_desk",
+      "front_man": "reading_desk_guide",
+      "aliases": [
+        "reading_desk",
+        "reading_desk_guide"
+      ],
+      "url": "reading_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

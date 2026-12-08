@@ -1,0 +1,107 @@
+# 판독 데스크 · Reading Desk
+
+고문서 한 장을 읽고, 빈칸(□)을 추정하고, 인용 한 줄을 근거가 남는 **판독 카드**로 확정하는 오픈 에이전틱 웹사이트입니다.
+[Open Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)을 따릅니다.
+
+- 사이트: https://changgi.github.io/reading-desk/
+- 네트워크 정의: [`reading_desk.network.json`](reading_desk.network.json) · 매니페스트: [`agent-manifest.json`](agent-manifest.json)
+- 짝 사이트(다른 출처): **소장처 권리 안내소** — https://changgi.github.io/holding-rights/
+
+## 왜 이 사이트인가
+
+공공기록·고문서를 다루는 사람이 실제로 매일 하는 일은 **읽고, 의심하고, 근거를 붙여 남기는 일**입니다.
+그런데 지금의 도구는 그 셋을 따로 합니다. 판독은 문서 뷰어에서, 빈칸 추정은 사람 머릿속에서, 인용은 워드프로세서에서.
+이 데스크는 그 셋을 한 화면에 놓고, **누가 무엇을 근거로 정했는지**를 남깁니다.
+
+핵심 원칙은 하나입니다. **코드가 확정하고, 모델은 설명만 합니다.**
+
+| 단계 | 결정하는 것 | 근거 |
+| --- | --- | --- |
+| 판독 초안 읽기 | 데이터셋 | 한국학중앙연구원 한국고문서자료관 (CC BY 4.0) |
+| 빈칸(□) 후보 | 공개 MCP 서버 | `curation_lacuna` — 근거·신뢰도·출처를 함께 반환, **가설**로만 표시 |
+| 카드 조립·검사 | 페이지 코드 | 인용·소장처·지문·초안 고지 체크 |
+| 인용 조건 | 짝 사이트의 에이전트 | 공개된 이용 조건에 규칙을 적용 (허락이 아니라 조건) |
+| 확정 | 페이지 코드 | SHA-256 해시 + 앞 봉인에 연결한 로컬 원장 |
+
+## 파일
+
+```
+index.html                 페이지
+styles.css                 스타일 (외부 폰트·CDN 0)
+script.js                  페이지 객체(App.page) — 상태·연산·렌더·MCP 호출
+site-actions.js            사이트 액션 7종 등록 (website_*)
+site.js                    런타임 부팅 + 확정(seal_card) 확인 대화상자
+reading_desk.hocon         네트워크 원본 (에이전트 3)
+reading_desk.network.json  게시용 해석본 (빌드 산출물)
+agent-manifest.json        네트워크·LLM 라우터·피어 정책·액션 목록
+links.json                 피어 링크 지도
+agent-mcp.json, .well-known/  발견 메타데이터 (빌드 산출물)
+bridge/                    다른 사이트가 이 네트워크를 부를 때 쓰는 다리 (빌드 산출물)
+runtime/                   nsdeploy 브라우저 런타임 (Apache-2.0, 수정 없이 복사)
+data/documents.json        표본 문서 7건 (공개 데이터셋에서 그대로)
+```
+
+## 에이전트 네트워크
+
+| 에이전트 | 하는 일 | 도구 |
+| --- | --- | --- |
+| `reading_desk_guide` (front) | 대화의 입구. 문서 읽기, 인용 담기, 카드 조립, 권리 확인, 확정 | `website_*` 7, `lacuna_analyst`, `catalog_finder`, 소장처 권리 안내소 |
+| `lacuna_analyst` | 빈칸(□) 후보와 근거·신뢰도 비교 | MCP `curation_lacuna`, `curation_item` |
+| `catalog_finder` | 726건 코퍼스에서 문서·인용 줄 찾기 | MCP `curation_search`, `curation_quotes`, `doc_type`, `curation_item` |
+
+## 사이트 액션
+
+| 이름 | 효과 | 하는 일 |
+| --- | --- | --- |
+| `get_desk_state` | read | 문서 7건·열린 문서 전문·카드·봉인·권리 기록·페이지 규칙 |
+| `open_document` | write | 표본 문서를 데스크에 올림 |
+| `add_quote` | write | 인용 한 줄을 카드에 담음 (중복·오귀속 거부) |
+| `remove_quote` | write | 카드에서 인용을 뺌 |
+| `compose_card` | write | 카드 본문·검사 목록 생성 (제목·인용 필요) |
+| `record_rights_check` | write | 짝 사이트가 답한 조건을 카드에 기록 (holder 일치 필요) |
+| `seal_card` | **irreversible** | 카드 본문 SHA-256 + 앞 봉인 연결. 브라우저가 확인 후 실행 |
+
+## 외부 능력
+
+- **MCP**: `https://archive-tools.archives.ai.kr/api/mcp` (공개, CORS 허용) — 13개 도구 중 4개 사용.
+  같은 서버를 페이지가 직접 부르기도 합니다. **AI 키 없이** ‘빈칸 후보 보기’가 동작합니다.
+- **짝 사이트**: `https://cdn.jsdelivr.net/gh/changgi/holding-rights@main/holding_rights`
+  → 다른 출처에서 게시된 네트워크입니다. 방문자가 동의 카드에서 허락한 뒤에만 불러오고,
+  그 네트워크는 **이 브라우저·이 방문자의 키**로 실행되며, 키는 짝 사이트로 가지 않습니다.
+
+## 실행
+
+정적 사이트입니다. 빌드도 서버도 필요 없습니다.
+
+```shell
+python3 -m http.server 8080   # 로컬 확인용 (CORS 헤더는 없음)
+```
+
+다른 사이트가 이 네트워크를 부르게 하려면 게시 파일에 CORS 헤더가 있어야 합니다.
+GitHub Pages와 jsDelivr는 `Access-Control-Allow-Origin: *`를 보냅니다.
+
+## 빌드·검사
+
+[agentify-website](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website) 스킬(저장소 Apache-2.0)로 만들었습니다.
+
+```shell
+node SKILL_DIR/scripts/build_network.mjs reading_desk.hocon --manifest agent-manifest.json
+node SKILL_DIR/scripts/build_network.mjs reading_desk.hocon --manifest agent-manifest.json --check
+node --test "tests/*.test.mjs"
+```
+
+`bridge/`, `agent-mcp.json`, `.well-known/`, `reading_desk.network.json`은 빌드 산출물이므로 손으로 고치지 않습니다. `.hocon`과 매니페스트를 고치고 다시 빌드합니다.
+
+## 데이터·라이선스
+
+- 데이터: 한국학중앙연구원 한국고문서자료관 「고문서 한 장」 — 문서 726건 · 소장처 131곳 · 원문 인용 763곳.
+  지문 `sha256:5fe988d21f83fdc0c5d66c947c8a8843c45a8e0285653c587add8396d06dc3ce`
+- 판독·번역·해제·이야기 텍스트: **CC BY 4.0** (출처 표기) · 코드: **MIT** · 고문서 이미지: **소장처 동의 필요**
+- 표본 7건의 판독·번역은 사람 대조 전 **초안**입니다. 이 데스크는 그것을 확정된 텍스트로 바꾸지 않습니다.
+- 브라우저 런타임: [nsdeploy](https://github.com/cognizant-ai-lab/nsdeploy) (Apache-2.0), `runtime/`에 수정 없이 포함.
+
+## English
+
+**Reading Desk** is an open agentic website (MVP Profile 0.3) for Korean historical documents. A visitor puts one of seven sample documents from the National Institute of Korean History's public corpus (726 documents, 131 holders) on the desk, reads the transcription, original text, translation and abstract side by side, collects quote lines into a **reading card**, asks a **peer site on another origin** what the holding family allows, and **seals** the card with SHA-256 chained to the previous seal.
+
+The page's own code decides the card, its checks and the digest; the model only reads and explains. Blank characters (□) are estimated by a **public MCP server** with evidence and confidence, labelled as hypotheses, and work **without any AI key**. Model calls run in the visitor's browser on the visitor's own key: this site pays for no inference.
