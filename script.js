@@ -22,6 +22,8 @@ const SITE = {
 };
 
 /** Elements the page needs. Every id here is in index.html. */
+const TABS = ["story", "abstract", "reading", "original", "translation"];
+
 const IDS = [
   "stat-docs", "stat-holders", "stat-quotes", "doc-list", "desk-version", "doc-empty",
   "doc-panel", "doc-title", "doc-meta", "doc-chips", "lacuna-count", "lacuna-btn",
@@ -43,7 +45,7 @@ function el(tag, attrs, children) {
   }
   for (const child of children || []) {
     if (child == null) continue;
-    node.append(typeof child === "string" ? document.createTextNode(child) : child);
+    node.append(typeof child === "string" ? el("span", { text: child }) : child);
   }
   return node;
 }
@@ -52,7 +54,7 @@ function el(tag, attrs, children) {
 function withGaps(parent, text) {
   const parts = String(text || "").split("□");
   parts.forEach((part, index) => {
-    if (part) parent.append(document.createTextNode(part));
+    if (part) parent.append(el("span", { text: part }));
     if (index < parts.length - 1) parent.append(el("span", { class: "gap", text: "□" }));
   });
   return parent;
@@ -525,8 +527,7 @@ export class Desk {
   renderPane(name, text) {
     const pane = $(`pane-${name}`);
     if (!pane) return;
-    pane.textContent = "";
-    pane.append(document.createTextNode(String(text || "—")));
+    pane.textContent = String(text || "—");
   }
 
   renderHanjaPane(name, text) {
@@ -538,9 +539,9 @@ export class Desk {
   }
 
   renderTabs() {
-    const buttons = document.querySelectorAll("[data-tab]");
-    for (const button of buttons) {
-      const name = button.getAttribute("data-tab");
+    for (const name of TABS) {
+      const button = $(`tab-${name}`);
+      if (!button) continue;
       const active = name === this.tab;
       button.setAttribute("aria-selected", String(active));
       const pane = $(`pane-${name}`);
@@ -659,9 +660,11 @@ export class Desk {
   wire() {
     if (this.wired) return;
     this.wired = true;
-    for (const button of document.querySelectorAll("[data-tab]")) {
+    for (const name of TABS) {
+      const button = $(`tab-${name}`);
+      if (!button) continue;
       button.addEventListener("click", () => {
-        this.tab = button.getAttribute("data-tab");
+        this.tab = name;
         this.renderTabs();
       });
     }

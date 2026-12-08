@@ -36,7 +36,8 @@ reading_desk.network.json  게시용 해석본 (빌드 산출물)
 agent-manifest.json        네트워크·LLM 라우터·피어 정책·액션 목록
 links.json                 피어 링크 지도
 agent-mcp.json, .well-known/  발견 메타데이터 (빌드 산출물)
-bridge/                    다른 사이트가 이 네트워크를 부를 때 쓰는 다리 (빌드 산출물)
+bridge/action-bridge.html  다른 사이트가 이 네트워크를 부를 때 쓰는 다리 (빌드 산출물)
+bridge/bridge-actions.js   다른 사이트에 공유하는 읽기 2종 (get_desk_state·lookup_document)
 runtime/                   nsdeploy 브라우저 런타임 (Apache-2.0, 수정 없이 복사)
 data/documents.json        표본 문서 7건 (공개 데이터셋에서 그대로)
 ```
@@ -68,6 +69,19 @@ data/documents.json        표본 문서 7건 (공개 데이터셋에서 그대�
 - **짝 사이트**: `https://cdn.jsdelivr.net/gh/changgi/holding-rights@main/holding_rights`
   → 다른 출처에서 게시된 네트워크입니다. 방문자가 동의 카드에서 허락한 뒤에만 불러오고,
   그 네트워크는 **이 브라우저·이 방문자의 키**로 실행되며, 키는 짝 사이트로 가지 않습니다.
+
+## 다른 사이트가 부를 때
+
+이 네트워크의 주소는 `https://changgi.github.io/reading-desk/reading_desk`입니다.
+부르는 사이트는 방문자가 동의한 뒤 매니페스트·네트워크 정의·`links.json`·브리지를 받아
+**자기 방문자의 브라우저에서 이 네트워크를 실행**합니다. 그때 이 사이트가 공유하는 읽기는 둘입니다.
+
+| 공유 읽기 | 돌려주는 것 | 돌려주지 않는 것 |
+| --- | --- | --- |
+| `get_desk_state` | 코퍼스 사실(지문·규모)과 표본 7건의 요약 | 방문자의 인용·카드·봉인 |
+| `lookup_document` | 한 문서의 판독·원문·번역·해제·인용 줄 | 방문자가 쓰던 상태 전부 |
+
+공유하는 값은 모두 공개 페이지에 이미 있는 사실이므로 모든 사이트에 열어 둡니다(`callerOrigins: ["*"]`).
 
 ## 실행
 
