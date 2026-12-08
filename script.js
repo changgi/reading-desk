@@ -67,6 +67,8 @@ const RIGHTS_LABEL = {
   unknown: "권리 확인 안 됨",
 };
 
+const LEDGER_KEY = "reading-desk:seals:v1";
+
 export class Desk {
   constructor() {
     this.corpus = { scale: {}, documents: [] };
@@ -89,10 +91,32 @@ export class Desk {
     } catch (error) {
       this.note = "표본 데이터를 불러오지 못했습니다. 문서 목록은 비어 있습니다.";
     }
+    this.loadLedger();
     this.renderStats();
     this.renderDocList();
     this.render();
     this.wire();
+  }
+
+  /** Read the seals this browser kept from earlier visits. */
+  loadLedger() {
+    try {
+      const raw = globalThis.localStorage?.getItem(LEDGER_KEY);
+      const kept = raw ? JSON.parse(raw) : [];
+      this.sealed = Array.isArray(kept)
+        ? kept.filter((record) => record && typeof record.digest === "string" && Number.isInteger(record.seq))
+        : [];
+    } catch (error) {
+      this.sealed = [];
+    }
+  }
+
+  saveLedger() {
+    try {
+      globalThis.localStorage?.setItem(LEDGER_KEY, JSON.stringify(this.sealed.slice(-50)));
+    } catch (error) {
+      // A full or blocked storage keeps the seal in this visit only.
+    }
   }
 
   today() {
@@ -396,6 +420,7 @@ export class Desk {
       quotes: this.quotes.length,
     };
     this.sealed.push(record);
+    this.saveLedger();
     this.card = { ...this.card, sealed: true };
     this.bump();
     this.render();
