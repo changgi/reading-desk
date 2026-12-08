@@ -100,7 +100,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; }
 .doc-list button:hover { background: #f1ece0; }
 .doc-list button[aria-current="true"] { background: #fff; border-left-color: var(--seal); box-shadow: var(--shadow); }
 .doc-list .dl-year { font-family: var(--serif); font-size: 13px; color: var(--seal); font-variant-numeric: tabular-nums; }
-.doc-list .dl-title { font-size: 13.5px; line-height: 1.4; }
+.doc-list .dl-title { font-size: 13.5px; line-height: 1.55; padding-bottom: 1px; }
 .doc-list .dl-holder { font-size: 11.5px; color: var(--ink-3); }
 .doc-list .dl-gap { color: var(--seal); font-size: 11px; }
 .version { margin: 14px 0 0; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
