@@ -228,3 +228,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 
 .rights-note { margin: 0 0 10px; font-size: 12px; color: var(--ink-3); line-height: 1.55; }
 .rights-note a { color: var(--seal); }
+
+.lede-en { margin: -18px 0 26px; padding: 12px 14px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); background: #efeadd; border-left: 2px solid var(--seal); border-radius: 0 8px 8px 0; max-width: 62em; }
+.lede-en strong { color: var(--ink); }
