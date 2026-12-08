@@ -540,6 +540,10 @@ export class Desk {
       this.renderHanjaPane("original", doc.original);
       this.renderPane("translation", doc.translation);
       if ($("lacuna-count")) $("lacuna-count").textContent = String(doc.lacunaCount);
+      if ($("lacuna-btn")) {
+        $("lacuna-btn").hidden = doc.lacunaCount === 0;
+        $("lacuna-btn").disabled = doc.lacunaCount === 0;
+      }
       this.renderLacuna(doc);
       this.renderQuoteList(doc);
     }
@@ -676,10 +680,15 @@ export class Desk {
     const checks = $("card-checks");
     if (checks) {
       checks.textContent = "";
-      const holders = [...new Set(this.quotes.map((quote) => quote.holder))];
-      const rows = this.card ? this.card.checks : this.cardChecks(holders);
-      for (const row of rows) {
-        checks.append(el("div", { class: row.ok ? "ok" : "no", text: row.text }));
+      // Nothing to check yet: leave the panel quiet.
+      const idle = !this.card && !this.quotes.length;
+      checks.hidden = idle;
+      if (!idle) {
+        const holders = [...new Set(this.quotes.map((quote) => quote.holder))];
+        const rows = this.card ? this.card.checks : this.cardChecks(holders);
+        for (const row of rows) {
+          checks.append(el("div", { class: row.ok ? "ok" : "no", text: row.text }));
+        }
       }
     }
     if ($("card-preview")) {
