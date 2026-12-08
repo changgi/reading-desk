@@ -587,19 +587,45 @@ export class Desk {
       out.append(el("p", { class: "note", text: `MCP 서버에 닿지 못했습니다 (${answer.error}). 문서의 □ 위치는 위 판독·원문에서 그대로 확인할 수 있습니다.` }));
       return;
     }
-    const blocks = answer.text.split(/\n{2,}/).slice(0, 6);
-    for (const block of blocks) {
-      const lines = block.split("\n").filter(Boolean);
-      const head = lines.shift() || "";
-      const node = el("div", { class: "lc" }, [el("b", { text: head })]);
-      for (const line of lines) {
-        const conf = line.match(/^(신뢰도|confidence|근거)[^:：]*[:：]?\s*/);
-        node.append(el("span", { class: "why", text: line }));
-        if (conf) void conf;
+    const lines = answer.text.split("\n");
+    let slot = null;
+    let shown = 0;
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) continue;
+      const head = /^(\d+)\)\s*(.*)$/.exec(line);
+      if (head) {
+        slot = el("div", { class: "lc" }, [el("b", { text: `${head[1]}. ${head[2]}` })]);
+        out.append(slot);
+        shown += 1;
+        continue;
       }
-      out.append(node);
+      if (!slot) {
+        if (/^\[EP\./.test(line) || /빈칸 \d+자리/.test(line)) {
+          out.append(el("p", { class: "lc-doc", text: line }));
+        } else if (/^(⑤|※)/.test(line)) {
+          out.append(el("p", { class: "note", text: line }));
+        }
+        continue;
+      }
+      if (/^문맥[:：]/.test(line)) {
+        slot.append(el("span", { class: "lc-context", text: line }));
+      } else if (/^후보[:：]/.test(line)) {
+        slot.append(el("span", { class: "lc-cand", text: line }));
+      } else if (/^(대안|근거|위치)[:：]/.test(line)) {
+        slot.append(el("span", { class: "why", text: line }));
+      } else if (/^(⑤|※)/.test(line)) {
+        out.append(el("p", { class: "note", text: line }));
+      } else {
+        slot.append(el("span", { class: "why", text: line }));
+      }
     }
-    out.append(el("p", { class: "note", text: `출처: archive-tools MCP · 조회 ${new Date(answer.at).toLocaleTimeString("ko-KR")} · 후보는 확정이 아니라 가설입니다.` }));
+    out.append(
+      el("p", {
+        class: "note",
+        text: `출처: archive-tools MCP · ${shown}자리 · 조회 ${new Date(answer.at).toLocaleTimeString("ko-KR")} · 후보는 확정이 아니라 가설입니다.`,
+      }),
+    );
   }
 
   renderQuoteList(doc) {
