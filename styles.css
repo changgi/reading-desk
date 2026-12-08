@@ -224,3 +224,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
   .stats > div { flex: 1 1 100px; padding-right: 10px; }
   .stats dd { font-size: 20px; }
 }
+
+.rights-note { margin: 0 0 10px; font-size: 12px; color: var(--ink-3); line-height: 1.55; }
+.rights-note a { color: var(--seal); }

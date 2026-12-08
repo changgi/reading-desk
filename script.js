@@ -25,6 +25,7 @@ const SITE = {
 const TABS = ["story", "abstract", "reading", "original", "translation"];
 
 const IDS = [
+  "rights-note",
   "stat-docs", "stat-holders", "stat-quotes", "doc-list", "desk-version", "doc-empty",
   "doc-panel", "doc-title", "doc-meta", "doc-chips", "lacuna-count", "lacuna-btn",
   "lacuna-out", "quote-list", "card-empty", "card-quotes", "card-title", "card-image",
@@ -708,6 +709,16 @@ export class Desk {
         out.append(el("span", { text: `봉인 #${last.seq} · ${last.title} · ` }));
         out.append(el("code", { text: `${last.digest.slice(0, 16)}…` }));
         out.append(el("span", { text: ` (앞 봉인 ${String(last.prev).slice(0, 12)}${String(last.prev).length > 12 ? "…" : ""})` }));
+      }
+    }
+    const rightsNote = $("rights-note");
+    if (rightsNote) {
+      rightsNote.textContent = "";
+      if (this.card && !this.rights) {
+        rightsNote.append(el("span", { text: "권리 안내소에서 확인한 답을 카드에 적을 수 있습니다 — " }));
+        const link = el("a", { href: PEER.site, target: "_blank", rel: "noreferrer", text: "안내소에서 조건 보기" });
+        rightsNote.append(link);
+        rightsNote.append(el("span", { text: " · 에이전트에게 ‘이 소장처 권리를 확인해 줘’라고 하면 확인한 답을 카드에 기록합니다." }));
       }
     }
     if ($("card-image") && this.rights) {
