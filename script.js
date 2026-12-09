@@ -12,8 +12,8 @@
 const MCP_ENDPOINT = "https://archive-tools.archives.ai.kr/api/mcp";
 const PEER = {
   name: "소장처 권리 안내소",
-  site: "https://changgi.github.io/holding-rights/",
-  networkUrl: "https://changgi.github.io/holding-rights/holding_rights",
+  site: "https://holding-rights.vercel.app/",
+  networkUrl: "https://holding-rights.vercel.app/holding_rights",
 };
 
 const SITE = {

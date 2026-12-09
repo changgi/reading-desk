@@ -24,13 +24,13 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://cdn.jsdelivr.net",
+    "https://holding-rights.vercel.app",
     "https://archive-tools.archives.ai.kr"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls the holder-rights site after the visitor agrees, and the public archive-tools MCP server for document facts. Every other origin is refused."
+    "note": "Calls the holder-rights site (https://holding-rights.vercel.app) after the visitor agrees, and the public archive-tools MCP server for document facts. Every other origin is refused."
   },
   "agent_mcp": {
     "protocol": "reading-desk-agent-mcp/v1",

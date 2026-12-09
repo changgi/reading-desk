@@ -29,7 +29,7 @@
     },
 
     "link_labels": {
-        "https://cdn.jsdelivr.net/gh/changgi/holding-rights@main/holding_rights": "소장처 권리 안내소"
+        "https://holding-rights.vercel.app/holding_rights": "소장처 권리 안내소"
     },
 
     "commondefs": {
@@ -95,7 +95,7 @@ How to work:
 - A sample document: talk about it from the state. Any other: ask catalog_finder; report only what it returns.
 - Blanks: hand them to lacuna_analyst; pass on its candidates and evidence as hypotheses.
 - Quotes: call website_add_quote with a quote id from the state when the visitor asks to keep a line. When they accept a title, call website_compose_card and read its checks back, including the missing one.
-- Rights: before a card carries an image, or when asked what may be reused, ask 소장처 권리 안내소 (gh_changgi_holding_rights_main_holding_rights) about that holder only, then call website_record_rights_check with exactly its answer. If it does not answer, say so and leave the image out.
+- Rights: before a card carries an image, or when asked what may be reused, ask 소장처 권리 안내소 (holding_rights) about that holder only, then call website_record_rights_check with exactly its answer. If it does not answer, say so and leave the image out.
 - Sealing: call website_seal_card only when the visitor asks to finalise, and read the state first in that turn. Tell them it is final; report the seal number and digest.
 {partner_rules}
 {cruse_rules}
@@ -103,7 +103,7 @@ How to work:
             "tools": [
                 "lacuna_analyst",
                 "catalog_finder",
-                "https://cdn.jsdelivr.net/gh/changgi/holding-rights@main/holding_rights"
+                "https://holding-rights.vercel.app/holding_rights"
             ]
         },
         {

@@ -5,7 +5,7 @@
 
 - 사이트: https://changgi.github.io/reading-desk/
 - 네트워크 정의: [`reading_desk.network.json`](reading_desk.network.json) · 매니페스트: [`agent-manifest.json`](agent-manifest.json)
-- 짝 사이트(다른 출처): **소장처 권리 안내소** — https://changgi.github.io/holding-rights/
+- 짝 사이트(다른 출처): **소장처 권리 안내소** — https://holding-rights.vercel.app/
 
 ## 왜 이 사이트인가
 
@@ -66,7 +66,7 @@ data/documents.json        표본 문서 7건 (공개 데이터셋에서 그대�
 
 - **MCP**: `https://archive-tools.archives.ai.kr/api/mcp` (공개, CORS 허용) — 13개 도구 중 4개 사용.
   같은 서버를 페이지가 직접 부르기도 합니다. **AI 키 없이** ‘빈칸 후보 보기’가 동작합니다.
-- **짝 사이트**: `https://cdn.jsdelivr.net/gh/changgi/holding-rights@main/holding_rights`
+- **짝 사이트**: `https://holding-rights.vercel.app/holding_rights`
   → 다른 출처에서 게시된 네트워크입니다. 방문자가 동의 카드에서 허락한 뒤에만 불러오고,
   그 네트워크는 **이 브라우저·이 방문자의 키**로 실행되며, 키는 짝 사이트로 가지 않습니다.
 
@@ -92,7 +92,7 @@ python3 -m http.server 8080   # 로컬 확인용 (CORS 헤더는 없음)
 ```
 
 다른 사이트가 이 네트워크를 부르게 하려면 게시 파일에 CORS 헤더가 있어야 합니다.
-GitHub Pages와 jsDelivr는 `Access-Control-Allow-Origin: *`를 보냅니다.
+GitHub Pages와 Vercel은 `Access-Control-Allow-Origin: *`를 보냅니다.
 
 ## 빌드·검사
 
