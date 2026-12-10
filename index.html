@@ -6,6 +6,20 @@
 <title>판독 데스크 · Reading Desk</title>
 <meta name="description" content="고문서 한 장을 읽고, 빈칸을 추정하고, 인용을 검증해 근거가 남는 판독 카드로 확정하는 브라우저 데스크. 계산은 이 브라우저에서, 모델은 방문자의 키로.">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f2e9">
+<link rel="canonical" href="https://changgi.github.io/reading-desk/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="판독 데스크 · Reading Desk">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="판독 데스크 · Reading Desk">
+<meta property="og:description" content="고문서 한 장을 읽고 빈칸을 추정하고, 인용을 검증해 근거가 남는 판독 카드로 확정하는 브라우저 데스크.">
+<meta property="og:url" content="https://changgi.github.io/reading-desk/">
+<meta property="og:image" content="https://changgi.github.io/reading-desk/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="판독 데스크 — 고문서 한 장, 인용 한 줄">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -48,6 +62,10 @@
     <div><dt>원문 인용</dt><dd id="stat-quotes">763</dd></div>
     <div><dt>이 데스크의 표본</dt><dd>7</dd></div>
   </dl>
+  <p class="hero-cta">
+    <a class="cta" href="#desk">바로 판독하기</a>
+    <a class="cta-ghost" href="#how">작동 방식 보기</a>
+  </p>
 </section>
 
 <section id="desk" class="desk" aria-labelledby="desk-h">
@@ -108,8 +126,9 @@
       <span>카드 제목</span>
       <input id="card-title" type="text" maxlength="80" placeholder="예: 1480년 오천 광산김씨 분급 문서">
     </label>
-    <label class="field inline">
+    <label class="field inline check">
       <input id="card-image" type="checkbox">
+      <span class="box" aria-hidden="true"></span>
       <span>이미지도 함께 싣는다</span>
     </label>
     <div class="card-actions">
@@ -165,7 +184,9 @@
   <p class="assistant-fallback">OpenRouter · Otari · Google AI Studio · OpenAI 호환 엔드포인트를 쓸 수 있습니다. 설정은 이 브라우저에만 저장되고 <strong>⚙ AI 모델 설정</strong>에서 지울 수 있습니다.</p>
 </section>
 
-<section class="colophon" aria-labelledby="colophon-h">
+</main>
+
+<footer class="colophon" aria-labelledby="colophon-h">
   <h2 id="colophon-h" class="sr-only">출처와 라이선스</h2>
   <div class="colophon-grid">
     <div>
@@ -178,17 +199,17 @@
       <ul class="plain">
         <li>네트워크 <code>reading_desk</code> · 에이전트 3 · 사이트 액션 7 · MCP 4도구</li>
         <li><a href="agent-manifest.json">agent-manifest.json</a> · <a href="reading_desk.network.json">reading_desk.network.json</a> · <a href="links.json">links.json</a></li>
+        <li><a href="https://github.com/changgi/reading-desk">소스 코드 (GitHub)</a> · <a href="https://holding-rights.vercel.app/">소장처 권리 안내소</a></li>
         <li>모든 파일 정적 · 외부 스크립트 0 · 빌드 없음</li>
       </ul>
     </div>
     <div>
       <h3>만든 사람</h3>
       <p>송창기 · 국가기록원 기록관리 연구·교육. 기록물 처리 판단을 코드와 근거로 남기는 도구를 만듭니다.</p>
-      <p class="muted">Open Agentic Web Challenge 2026 출품작</p>
+      <p class="muted">© 2026 송창기. Open Agentic Web Challenge 2026 출품작. 판 v1.1.0 · 최종 갱신 2026-12-10.</p>
     </div>
   </div>
-</section>
-</main>
+</footer>
 
 <script type="module" src="script.js"></script>
 <script type="module" src="site.js"></script>
