@@ -4,6 +4,7 @@
 [Open Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)을 따릅니다.
 
 - 사이트: https://changgi.github.io/reading-desk/
+- 영문판: https://changgi.github.io/reading-desk/?lang=en (같은 주소의 `?lang=en` — 문장 사전 `i18n.js`, 외부 요청 0건, 문서 7건의 영문 제목·해제·번역 포함)
 - 네트워크 정의: [`reading_desk.network.json`](reading_desk.network.json) · 매니페스트: [`agent-manifest.json`](agent-manifest.json)
 - 짝 사이트(다른 출처): **소장처 권리 안내소** — https://holding-rights.vercel.app/
 

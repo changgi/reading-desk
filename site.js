@@ -2,6 +2,15 @@
 // action its own confirmation dialog, written for the visitor.
 import { App } from "./script.js";
 
+/** i18n.js sets <html lang> before this module runs. */
+function isEN() {
+  return String(document.documentElement.lang || "ko").toLowerCase().startsWith("en");
+}
+
+function L(ko, en) {
+  return isEN() ? en : ko;
+}
+
 export class AssistantMount {
   static GREETING =
     "이 데스크의 판독 에이전트입니다. 문서를 골라 주고, 판독·번역의 어려운 구절을 풀어 주고, 빈칸(□) 후보의 근거를 비교하고, 인용을 카드로 묶어 드립니다. 인용 조건은 소장처 권리 안내소에 확인한 뒤 카드에 적고, 확정은 한 번 더 묻고 해시로 봉인합니다. AI 키는 ⚙ AI 모델 설정에서 넣으시면 됩니다.";
@@ -31,14 +40,17 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = !booted.engine.mockLLM && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "에이전트는 방문자의 AI 키가 필요합니다. 아래 ⚙ AI 모델 설정에서 넣어 주세요. 키 없이도 문서 읽기와 빈칸 후보 조회는 됩니다."
-        : "에이전트가 이 페이지에 연결되었습니다.";
+        ? L(
+            "에이전트는 방문자의 AI 키가 필요합니다. 아래 ⚙ AI 모델 설정에서 넣어 주세요. 키 없이도 문서 읽기와 빈칸 후보 조회는 됩니다.",
+            "The agent needs the visitor's AI key. Add it under ⚙ AI model settings below. Reading a document and asking for blank candidates works without one.",
+          )
+        : L("에이전트가 이 페이지에 연결되었습니다.", "The agent is connected to this page.");
       if (!needsKey) {
         AssistantMount.greet();
       }
       return booted.engine;
     } catch (error) {
-      status.textContent = "에이전트를 불러오지 못했습니다. 페이지는 그대로 쓸 수 있습니다.";
+      status.textContent = L("에이전트를 불러오지 못했습니다. 페이지는 그대로 쓸 수 있습니다.", "The agent could not be loaded. The page still works.");
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -47,7 +59,9 @@ export class AssistantMount {
   static greet() {
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
     if (first) {
-      first.textContent = AssistantMount.GREETING;
+      first.textContent = isEN()
+        ? "I am the reading agent for this desk. I can choose a document, untangle a hard passage in its reading or translation, compare the evidence behind the blank (□) candidates, and gather quotes into a card. I confirm the reuse terms with the Holding Rights Desk before writing them on the card, and a seal is asked for once more and fixed with a hash. Add an AI key under ⚙ AI model settings."
+        : AssistantMount.GREETING;
     }
   }
 
@@ -111,6 +125,12 @@ export class AssistantMount {
     }
     return {
       ...AssistantMount.DIALOGS[item.action],
+      title: isEN() ? "Seal this card?" : AssistantMount.DIALOGS[item.action].title,
+      sentence: isEN()
+        ? "The card's text is hashed with SHA-256 and chained to the previous seal. A sealed card cannot be changed; build a new card and confirm that instead."
+        : AssistantMount.DIALOGS[item.action].sentence,
+      confirm: isEN() ? "Seal it" : AssistantMount.DIALOGS[item.action].confirm,
+      decline: isEN() ? "Not yet" : AssistantMount.DIALOGS[item.action].decline,
       details: details,
       refusal: details.refusal,
       exact: `${item.action} on ${item.origin} (${item.effect})\n${JSON.stringify(item.arguments, null, 2)}`,
@@ -126,21 +146,34 @@ export class AssistantMount {
     if (action === "seal_card") {
       const state = App.page.getState();
       if (!state.card) {
-        return { refusal: "확정할 카드가 없습니다. 먼저 카드를 만들어 주세요." };
+        return { refusal: L("확정할 카드가 없습니다. 먼저 카드를 만들어 주세요.", "There is no card to confirm. Build the card first.") };
       }
       if (state.card.sealed) {
-        return { refusal: "이미 확정한 카드입니다." };
+        return { refusal: L("이미 확정한 카드입니다.", "This card is already confirmed.") };
       }
       if (Number(args.expectedVersion) !== state.version) {
-        return { refusal: `페이지 상태가 바뀌었습니다(지금 version ${state.version}). 다시 읽고 확정해 주세요.` };
+        return {
+          refusal: L(
+            `페이지 상태가 바뀌었습니다(지금 version ${state.version}). 다시 읽고 확정해 주세요.`,
+            `The page has changed since it was read (now version ${state.version}). Read it again and confirm.`,
+          ),
+        };
       }
-      return {
-        "카드 제목": state.card.title,
-        "인용": state.quotes.map((quote) => `${quote.ko} — ${quote.docTitle}`).join(" / "),
-        "소장처": [...new Set(state.quotes.map((quote) => quote.holder))].join(" · "),
-        "권리 확인": state.rights ? state.rights.verdict : "미확인",
-        "데이터 지문": (state.corpus.fingerprint || "").slice(0, 24) + "…",
-      };
+      return isEN()
+        ? {
+            "Card title": state.card.title,
+            Quotes: state.quotes.map((quote) => `${quote.en || quote.ko} — ${quote.docTitleEn || quote.docTitle}`).join(" / "),
+            Holders: [...new Set(state.quotes.map((quote) => quote.holderEn || quote.holder))].join(" · "),
+            "Rights confirmed": state.rights ? state.rights.verdict : "not confirmed",
+            "Dataset fingerprint": (state.corpus.fingerprint || "").slice(0, 24) + "…",
+          }
+        : {
+            "카드 제목": state.card.title,
+            "인용": state.quotes.map((quote) => `${quote.ko} — ${quote.docTitle}`).join(" / "),
+            "소장처": [...new Set(state.quotes.map((quote) => quote.holder))].join(" · "),
+            "권리 확인": state.rights ? state.rights.verdict : "미확인",
+            "데이터 지문": (state.corpus.fingerprint || "").slice(0, 24) + "…",
+          };
     }
     return {};
   }
