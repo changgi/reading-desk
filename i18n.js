@@ -41,7 +41,7 @@
 "데스크로 바로 가기": "Skip to the desk",
 "데이터": "Data",
 "데이터 지문 sha256:5fe988d21f83fdc0c5d66c947c8a8843c45a8e0285653c587add8396d06dc3ce": "Data fingerprint <code id=\"colophon-fingerprint\">—</code>",
-"데이터셋 문서": "Documents in the set",
+"데이터셋 문서": "Documents",
 "데이터셋에서 표본 7건을 실었습니다. 나머지 719건은 에이전트가 MCP로 조회합니다.": "Seven sample documents sit on this desk; the agent reaches the other 719 through MCP.",
 "독 데스크 · Reading Desk": "Reading Desk",
 "만든 사람": "Made by",
@@ -107,7 +107,7 @@
   var RULES = [["desk v(\\d+) · 변경 없음", "g", "desk v$1 · no changes"], ["^\\s*빈칸\\s*$", "", "Blanks: "], ["^\\s*곳\\s*$", "", " "], ["□ (\\d+)곳", "g", "□ $1"], ["인용 (\\d+)줄", "g", "$1 quotes"], ["빈칸 □ (\\d+)", "g", "Blanks □ $1"], ["판독 데스크", "g", "Reading Desk"], ["^고문서 한 장을 판독·번역과 나란히 읽고[\\s\\S]*?데스크\\.\\s*", "", "Read one old document beside its reading and translation, compare the blank (□) candidates from a public MCP server, gather quotes into a reading card and seal it with a hash. "]];
   var TITLE_EN = "Reading Desk — read an old Korean document, infer its blanks, seal the evidence";
   var META_EN = {"description": "A browser desk for one old Korean document: read it with its original text and translation, infer the characters missing from the photograph, check a quote, and seal the finished card with a hash. The computing happens in this browser; the model runs on the visitor's key.", "og:site_name": "Reading Desk", "og:title": "Reading Desk — read an old Korean document, infer its blanks, seal the evidence", "og:description": "Read one of 726 old Korean documents with its original text and translation, infer its blanks with cited evidence, gather quotes into a card and seal it with a hash.", "og:image:alt": "Reading Desk — one old document, one line to quote", "og:locale": "en_US"};
-  var SITE_CSS = "[data-lang=\"en\"] .lede-en,[data-lang=\"en\"] .empty-en,[data-lang=\"en\"] .brand-name small{display:none}.ls[data-placed=\"float\"],#ls-fixed{left:auto;right:12px;top:8px;bottom:auto}[data-lang=\"en\"] .masthead-in .ls{margin-left:4px}[data-lang=\"en\"] .hero{max-width:960px}[data-lang=\"en\"] h1{font-size:clamp(30px,3.4vw,46px);line-height:1.18;letter-spacing:0}[data-lang=\"en\"] .lede,[data-lang=\"en\"] .how-grid p,[data-lang=\"en\"] .assistant p{word-break:normal;overflow-wrap:break-word;hyphens:auto}[data-lang=\"en\"] .doc-meta,[data-lang=\"en\"] .dl-holder{letter-spacing:0}[data-lang=\"en\"] .tabs{flex-wrap:wrap;row-gap:0}[data-lang=\"en\"] .tabs button{padding:8px 10px}[data-lang=\"en\"] .lacuna-head p .muted{margin-left:4px}";
+  var SITE_CSS = "[data-lang=\"en\"] .lede-en,[data-lang=\"en\"] .empty-en,[data-lang=\"en\"] .brand-name small{display:none}.ls[data-placed=\"float\"],#ls-fixed{left:auto;right:12px;top:8px;bottom:auto}[data-lang=\"en\"] .masthead-in .ls{margin-left:4px}[data-lang=\"en\"] .hero{max-width:960px}[data-lang=\"en\"] h1{font-size:clamp(30px,3.4vw,46px);line-height:1.18;letter-spacing:0}[data-lang=\"en\"] .lede,[data-lang=\"en\"] .how-grid p,[data-lang=\"en\"] .assistant p{word-break:normal;overflow-wrap:break-word}[data-lang=\"en\"] .doc-meta,[data-lang=\"en\"] .dl-holder{letter-spacing:0}[data-lang=\"en\"] .tabs{flex-wrap:wrap;row-gap:0}[data-lang=\"en\"] .tabs button{padding:8px 10px}[data-lang=\"en\"] .lacuna-head p .muted{margin-left:4px}";
 
   var KO = /[\uac00-\ud7af]/;
   var KO_G = /[\uac00-\ud7af]/g;
