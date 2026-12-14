@@ -24,6 +24,56 @@
 | 인용 조건 | 짝 사이트의 에이전트 | 공개된 이용 조건에 규칙을 적용 (허락이 아니라 조건) |
 | 확정 | 페이지 코드 | SHA-256 해시 + 앞 봉인에 연결한 로컬 원장 |
 
+## 신뢰 라벨 (AI-TFL)
+
+이 데스크의 주장을 **영양성분표처럼** 찍어 둡니다. 근거가 없으면 등급을 낮추고, 확인하지 못한 항목은 0점이 아니라
+**측정불가**로 따로 남깁니다. 라벨은 손으로 쓰지 않고 `docs/claims.json` 에서 다시 계산합니다.
+
+> 종합 등급 **B** (최저 E) · claim 6 × TCM 7
+> L1 1 · L2 5 · L3 0 · 실측 4 · 측정불가 2
+> 전송 **remote** · 승인 게이트 읽기 자유 / 카드 조립·권리 기록은 방문자 클릭 / 봉인은 실행 전 확인 대화상자(되돌릴 수 없음) · 강등 MCP 미연결 → 빈칸 후보 없음 표기(판독은 그대로) → 모델 미설정 → 키 없는 반쪽(문서·카드·봉인·조건)만으로 동작
+
+| claim | 값 | 등급 | 근거 |
+|---|---|---|---|
+| 표본 문서 7건을 페이지에 싣고, 나머지는 MCP로 조회 (L2/measured) | 7 건 | B | https://github.com/changgi/reading-desk/blob/main/data/documents.json |
+| 데이터셋 규모 726건 · 소장처 131곳 · 원문 인용 763곳 (L2/measured) | 726 건 | B | https://github.com/changgi/reading-desk/blob/main/data/documents.json |
+| 사이트 액션 7종 · 에이전트 3개 · MCP 도구 5종 (L2/code) | 7 액션 | B | https://github.com/changgi/reading-desk/blob/main/site-actions.js |
+| 회귀 테스트 12건 통과 · 실패 0건 (L2/measured) | 12 테스트 | B | https://github.com/changgi/reading-desk/blob/main/tests/desk.test.mjs |
+| 카드 본문·검사·해시 봉인은 페이지 코드가 정하고, 모델은 설명만 한다 (L2/code) | — | C | https://github.com/changgi/reading-desk/blob/main/script.js |
+| 빈칸(□) 후보는 근거·신뢰도를 붙인 가설이며 확정 판독이 아니다 (L1/ai) | — | E | — |
+
+
+### 측정불가 (감점 없음)
+> 표본 7건 판독·번역의 정확도(%) — 사람 대조 전 — 대조 표본이 아직 없다
+> 동시 방문자 처리량 — 정적 페이지 — 측정 대상이 아니다
+
+```
+python3 tools/claims_measure.py                          # 저장소에서 숫자를 다시 센다
+python3 ../ai-dev-toolkit/skills/fact-label/scripts/fact_label.py \
+  --claims docs/claims.json --out docs --check           # 위반 있으면 실패
+```
+
+| 산출물 | 무엇 |
+| --- | --- |
+| `docs/claims.json` | claim 6건 + 측정불가 2건 (`tools/claims_measure.py` 가 생성) |
+| `docs/fact-label.html` · `.embed.html` | 라벨 카드 (첫 화면 `#trust` 에 그대로 삽입) |
+| `docs/fact-label.md` | 위 표의 원문 |
+| `docs/bench.json` | 배선도에 쓰는 실측값 (`tools/bench_desk.py`, 3회 중앙값) |
+
+### 철회·보류 기록
+
+다시 읽어 고친 것과 아직 확정하지 않은 것을 함께 공개합니다 — 재검토 **4건**(보류 2 · 수정 2 · 철회 0).
+사람이 확인하기 전에는 «철회»로 올리지 않습니다.
+
+| 항목 | 이전 | 현재 | 확인일 |
+|---|---|---|---|
+| 표본 7건 판독·번역 | 확정(게시) | 보류 | 2026-12-15 |
+| 빈칸(□) 후보 | 후보 표시 | 보류 | 2026-12-15 |
+| 소장처 이미지 조건 (CC BY 4.0 오해) | 확실 | 수정 | 2026-12-15 |
+| 네트워크 공개 주소 404 | 확실 | 수정 | 2026-12-15 |
+
+원문: [`docs/retracted.json`](docs/retracted.json) · [`docs/retracted.md`](docs/retracted.md)
+
 ## 파일
 
 ```
@@ -34,6 +84,7 @@ site-actions.js            사이트 액션 7종 등록 (website_*)
 site.js                    런타임 부팅 + 확정(seal_card) 확인 대화상자
 reading_desk.hocon         네트워크 원본 (에이전트 3)
 reading_desk.network.json  게시용 해석본 (빌드 산출물)
+reading_desk               같은 내용의 확장자 없는 사본 — 매니페스트의 url 이 부르는 주소 (404 방지)
 agent-manifest.json        네트워크·LLM 라우터·피어 정책·액션 목록
 links.json                 피어 링크 지도
 agent-mcp.json, .well-known/  발견 메타데이터 (빌드 산출물)

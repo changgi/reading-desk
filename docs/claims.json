@@ -1,0 +1,137 @@
+{
+  "product": "reading-desk",
+  "version": "v1.2.0",
+  "audience": "공공기록·고문서 담당자, 기록관리 교육 담당",
+  "transmission": {
+    "mode": "remote",
+    "evidence": "https://github.com/changgi/reading-desk/blob/main/index.html",
+    "note": "빈칸 후보는 공개 MCP 서버에 문서 ID로 묻고, 대화는 방문자가 고른 LLM 제공자로 간다. 카드 조립·인용 검사·봉인·조건 검사는 브라우저 안에서만 계산한다(요청 0)."
+  },
+  "zero_byte_claim": false,
+  "approval_gate": "읽기 자유 / 카드 조립·권리 기록은 방문자 클릭 / 봉인은 실행 전 확인 대화상자(되돌릴 수 없음)",
+  "fallback": "MCP 미연결 → 빈칸 후보 없음 표기(판독은 그대로) → 모델 미설정 → 키 없는 반쪽(문서·카드·봉인·조건)만으로 동작",
+  "claims": [
+    {
+      "id": "C01",
+      "group": "데이터",
+      "claim": "표본 문서 7건을 페이지에 싣고, 나머지는 MCP로 조회",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/reading-desk/blob/main/data/documents.json",
+      "measured": {
+        "value": 7,
+        "unit": "건",
+        "method": "data/documents.json documents 배열 길이",
+        "date": "2026-12-15"
+      },
+      "tcm": [
+        "T1",
+        "T7"
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "데이터",
+      "claim": "데이터셋 규모 726건 · 소장처 131곳 · 원문 인용 763곳",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/reading-desk/blob/main/data/documents.json",
+      "measured": {
+        "value": 726,
+        "unit": "건",
+        "method": "data/documents.json scale 블록(공개 데이터셋 공표값)",
+        "date": "2026-12-15"
+      },
+      "tcm": [
+        "T1"
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "에이전트",
+      "claim": "사이트 액션 7종 · 에이전트 3개 · MCP 도구 5종",
+      "level": "L2",
+      "origin": "code",
+      "effect": "write",
+      "evidence": "https://github.com/changgi/reading-desk/blob/main/site-actions.js",
+      "measured": {
+        "value": 7,
+        "unit": "액션",
+        "method": "site-actions.js 의 name: 등록 수",
+        "date": "2026-12-15"
+      },
+      "approval_gate": "seal_card 는 브라우저 확인 대화상자 후에만 실행",
+      "tcm": [
+        "T4",
+        "T6"
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "검증",
+      "claim": "회귀 테스트 12건 통과 · 실패 0건",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/reading-desk/blob/main/tests/desk.test.mjs",
+      "measured": {
+        "value": 12,
+        "unit": "테스트",
+        "method": "node --test tests/*.test.mjs 실행 결과 # pass 줄",
+        "date": "2026-12-15"
+      },
+      "tcm": [
+        "T3"
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "판정 경계",
+      "approval_gate": "봉인(seal_card)은 브라우저 확인 대화상자 뒤에만 실행하고, 카드 조립은 방문자 클릭으로만",
+      "claim": "카드 본문·검사·해시 봉인은 페이지 코드가 정하고, 모델은 설명만 한다",
+      "level": "L2",
+      "origin": "code",
+      "effect": "write",
+      "evidence": "https://github.com/changgi/reading-desk/blob/main/script.js",
+      "tcm": [
+        "T4",
+        "T5"
+      ],
+      "fallback": "모델 미설정 → 코드 경로 그대로 동작"
+    },
+    {
+      "id": "C06",
+      "group": "AI 추정",
+      "claim": "빈칸(□) 후보는 근거·신뢰도를 붙인 가설이며 확정 판독이 아니다",
+      "level": "L1",
+      "origin": "ai",
+      "effect": "write",
+      "evidence": "",
+      "approval_gate": "후보는 표시만 — 카드에 넣으려면 방문자가 인용으로 직접 담는다",
+      "fallback": "MCP 미연결 → 후보 없음 표기, 판독 원문은 그대로",
+      "tcm": [
+        "T2",
+        "T3"
+      ]
+    }
+  ],
+  "unmeasured": [
+    {
+      "id": "U01",
+      "claim": "표본 7건 판독·번역의 정확도(%)",
+      "reason": "사람 대조 전 — 대조 표본이 아직 없다"
+    },
+    {
+      "id": "U02",
+      "claim": "동시 방문자 처리량",
+      "reason": "정적 페이지 — 측정 대상이 아니다"
+    }
+  ],
+  "generated": {
+    "by": "tools/claims_measure.py",
+    "at": "2026-12-15",
+    "data_file": "sha256:bc41f6acf774108b72b85287b23d41ba0bfa14b359698fbcd53a63c3d297e080"
+  }
+}

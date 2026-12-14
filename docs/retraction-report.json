@@ -1,0 +1,62 @@
+{
+  "engine": "retraction-register",
+  "version": "1.0.0",
+  "generated": "2026-12-15T04:30:35",
+  "target": "reading-desk · 판독 데스크 (Open Agentic Web Challenge 2026 출품작)",
+  "items": [
+    {
+      "id": "R-01",
+      "item": "표본 7건의 판독·번역·해제 — 확정 텍스트로 읽히던 표기",
+      "previous": "확정(게시)",
+      "current": "보류",
+      "class": "근거부족",
+      "reason": "사람 대조 전 초안이다. 대조표가 생기면 건별로 확정 또는 수정으로 바꾼다 — 지금은 «확정»이라 쓰지 않는다.",
+      "evidence": "index.html 푸터 데이터 절 · data/documents.json sampleNote",
+      "observed_at": "2026-12-15",
+      "reviewer": "송창기(출품자) — 페이지 게시 문구로 공개"
+    },
+    {
+      "id": "R-02",
+      "item": "빈칸(□) 후보 — MCP가 돌려주는 추정 글자",
+      "previous": "후보 표시",
+      "current": "보류",
+      "class": "해석차이",
+      "reason": "근거·신뢰도가 붙어 오지만 사람이 원본 사진과 대조하기 전에는 가설이다. 카드에 넣으려면 방문자가 인용으로 직접 담아야 한다.",
+      "evidence": "script.js fetchLacuna · index.html #desk 빈칸 상자",
+      "observed_at": "2026-12-15",
+      "reviewer": "송창기(출품자) — 페이지 게시 문구로 공개"
+    },
+    {
+      "id": "R-03",
+      "item": "소장처 자료를 «CC BY 4.0이면 다 쓸 수 있다»로 읽는 오해",
+      "previous": "확실(텍스트 기준)",
+      "current": "수정",
+      "class": "오탐",
+      "reason": "CC BY 4.0은 판독·번역·해제 텍스트에만 적용된다. 문서 이미지는 소장처 동의가 필요하고, 이 안내소는 그 동의를 대신하지 않는다 — 두 규칙을 화면에서 분리해 표기한다.",
+      "evidence": "data/holders.json rules.image · https://holding-rights.vercel.app/#rules",
+      "observed_at": "2026-12-15",
+      "reviewer": "한국학중앙연구원 한국고문서자료관 게시 이용 조건 원문"
+    },
+    {
+      "id": "R-04",
+      "item": "네트워크 공개 주소 — 다른 사이트가 부르는 `https://changgi.github.io/reading-desk/reading_desk`",
+      "previous": "확실(README·매니페스트에 공개 주소로 기재)",
+      "current": "수정",
+      "class": "오탐",
+      "reason": "실제로는 404였다. 확장자 없는 사본 `reading_desk` 를 함께 배포해 주소가 200으로 응답하게 고쳤다 — 부를 수 없는 주소를 공개 주소로 적어 둔 것이 잘못이었다.",
+      "evidence": "docs/wiki/W-01-network-url-404.md · 커밋 참조",
+      "observed_at": "2026-12-15",
+      "reviewer": "AI 점검(HTTP 404 실측) — 창기님 확인 대기"
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "by_state": {
+      "보류": 2,
+      "수정": 2
+    }
+  },
+  "findings_checked": 0,
+  "problems": [],
+  "verdict": "PASS"
+}
