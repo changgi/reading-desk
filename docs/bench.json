@@ -1,13 +1,13 @@
 {
-  "measured_at": "2026-12-15T04:28:30+0900",
+  "measured_at": "2026-12-15T04:34:47+0900",
   "host": "local PC · python3 tools/bench_desk.py · 3회 중앙값",
   "documents_json_bytes": 50352,
   "documents_parse_ms": 0.12,
   "seal_sha256_ms": 0.0,
   "seal_sample_digest": "42e0482a67498b75",
-  "mcp_roundtrip_ms": 400.7,
+  "mcp_roundtrip_ms": 374.47,
   "mcp_status_note": "JSON-RPC initialize 를 POST (405·400 도 응답 시간으로 기록)",
-  "peer_roundtrip_ms": 62.96,
+  "peer_roundtrip_ms": 50.26,
   "documents": 7,
   "dataset_documents": 726
 }
