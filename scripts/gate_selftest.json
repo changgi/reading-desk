@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — reading-desk. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 게이트는 판독 데스크 단위 시험(tests/desk.test.mjs — 12개, node --test).",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 판독 데스크 단위 시험 12개가 초록인가",
+      "mutations": [],
+      "gate": "node --test tests/desk.test.mjs",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "duplicate-quote-allowed",
+      "why": "카드에 이미 담긴 인용 줄을 다시 담지 못하게 막는 검사를 빼면(같은 인용 중복 담기 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "script.js",
+          "find": "    if (this.quoteById(quoteId)) {",
+          "replace": "    if (false) {"
+        }
+      ],
+      "gate": "node --test tests/desk.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "rights-holder-mismatch-allowed",
+      "why": "권리 확인의 소장처가 이 카드의 소장처인지 대조하는 검사를 빼면(다른 소장처의 권리 판정을 이 카드에 기록하는 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "script.js",
+          "find": "    if (holders.length && !holders.includes(holder)) {",
+          "replace": "    if (false) {"
+        }
+      ],
+      "gate": "node --test tests/desk.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "stale-version-seal-allowed",
+      "why": "확정(seal) 전 페이지 version 대조를 빼면(바뀐 화면 상태를 모른 채 확정하는 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "script.js",
+          "find": "    if (!Number.isInteger(expected) || expected !== this.version) {",
+          "replace": "    if (!Number.isInteger(expected)) {"
+        }
+      ],
+      "gate": "node --test tests/desk.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
